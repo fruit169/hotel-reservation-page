@@ -76,3 +76,15 @@ test('Solapi 실패해도 200 반환 (비치명적)', async () => {
   await handler(makeReq(validBody), res);
   expect(res.status).toHaveBeenCalledWith(200);
 });
+
+test('체크아웃이 체크인보다 빠를 때 400 반환', async () => {
+  const res = makeRes();
+  await handler(makeReq({ ...validBody, checkIn: '2026-06-05', checkOut: '2026-06-01' }), res);
+  expect(res.status).toHaveBeenCalledWith(400);
+});
+
+test('인원 수가 범위를 벗어날 때 400 반환', async () => {
+  const res = makeRes();
+  await handler(makeReq({ ...validBody, guests: 11 }), res);
+  expect(res.status).toHaveBeenCalledWith(400);
+});

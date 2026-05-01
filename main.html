@@ -149,9 +149,7 @@
                 href="#">Private Club</a>
         </div>
         <div class="flex items-center space-x-8">
-            <button
-                class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 hover:bg-surface-tint transition-colors uppercase tracking-widest">Reserve
-                Now</button>
+            <button id="reserve-now-btn" class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 hover:bg-surface-tint transition-colors uppercase tracking-widest">Reserve Now</button>
             <div class="flex items-center space-x-4">
                 <button class="text-emerald-900 dark:text-emerald-500 hover:opacity-80 transition-opacity">
                     <span class="material-symbols-outlined" data-icon="person">person</span>
@@ -559,11 +557,8 @@
       clearFieldErrors();
     }
 
-    document.querySelectorAll('button').forEach(function (btn) {
-      if (btn.textContent.trim() === 'Reserve Now') {
-        btn.addEventListener('click', openModal);
-      }
-    });
+    const reserveBtn = document.getElementById('reserve-now-btn');
+    if (reserveBtn) reserveBtn.addEventListener('click', openModal);
 
     closeBtn.addEventListener('click', closeModal);
     backdrop.addEventListener('click', closeModal);

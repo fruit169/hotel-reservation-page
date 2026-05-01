@@ -19,6 +19,13 @@ function validateBody(body) {
   if (!/^01[016789]\d{7,8}$/.test(digits)) {
     return '올바른 전화번호 형식이 아닙니다.';
   }
+  if (body.checkIn >= body.checkOut) {
+    return '체크아웃 날짜는 체크인 이후여야 합니다.';
+  }
+  const guestsNum = Number(body.guests);
+  if (!Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > 10) {
+    return '인원 수는 1~10 사이여야 합니다.';
+  }
   return null;
 }
 
