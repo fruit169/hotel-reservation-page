@@ -1,3 +1,12 @@
 node_modules/
+.env
 .env.local
+.env.*.local
 .vercel/
+service-account.json
+*.json.key
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

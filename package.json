@@ -11,7 +11,8 @@
     "solapi": "^5.2.1"
   },
   "devDependencies": {
-    "jest": "^29.7.0"
+    "jest": "^29.7.0",
+    "vercel": "^39.0.0"
   },
   "jest": {
     "testEnvironment": "node"
