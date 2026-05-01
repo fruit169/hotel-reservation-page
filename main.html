@@ -529,6 +529,137 @@
             </div>
         </div>
     </div>
-</body>
+<script>
+  (function () {
+    const modal = document.getElementById('reservation-modal');
+    const backdrop = document.getElementById('modal-backdrop');
+    const closeBtn = document.getElementById('modal-close');
+    const form = document.getElementById('reservation-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const formError = document.getElementById('form-error');
+    const successPanel = document.getElementById('reservation-success');
+    const successId = document.getElementById('success-reservation-id');
+    const successClose = document.getElementById('success-close');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      form.reset();
+      form.classList.remove('hidden');
+      successPanel.classList.add('hidden');
+      successPanel.classList.remove('flex');
+      formError.classList.add('hidden');
+      clearFieldErrors();
+    }
+
+    document.querySelectorAll('button').forEach(function (btn) {
+      if (btn.textContent.trim() === 'Reserve Now') {
+        btn.addEventListener('click', openModal);
+      }
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    successClose.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function showFieldError(inputEl, message) {
+      const errorEl = inputEl.parentElement.querySelector('.field-error');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+      }
+      inputEl.classList.add('border-error');
+    }
+
+    function clearFieldErrors() {
+      form.querySelectorAll('.field-error').forEach(function (el) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+        el.classList.remove('border-error');
+      });
+    }
+
+    function validateForm(data) {
+      var errors = [];
+      if (!data.name.trim()) errors.push({ field: 'res-name', msg: '이름을 입력해 주세요.' });
+      var digits = data.phone.replace(/-/g, '');
+      if (!/^01[016789]\d{7,8}$/.test(digits)) errors.push({ field: 'res-phone', msg: '올바른 전화번호를 입력해 주세요.' });
+      if (!data.checkIn) errors.push({ field: 'res-checkin', msg: '체크인 날짜를 선택해 주세요.' });
+      if (!data.checkOut) errors.push({ field: 'res-checkout', msg: '체크아웃 날짜를 선택해 주세요.' });
+      if (data.checkIn && data.checkOut && data.checkIn >= data.checkOut) {
+        errors.push({ field: 'res-checkout', msg: '체크아웃은 체크인 이후여야 합니다.' });
+      }
+      if (!data.roomType) errors.push({ field: 'res-room-type', msg: '객실 타입을 선택해 주세요.' });
+      if (!data.guests || data.guests < 1) errors.push({ field: 'res-guests', msg: '인원 수를 입력해 주세요.' });
+      return errors;
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      clearFieldErrors();
+      formError.classList.add('hidden');
+
+      var data = {
+        name: document.getElementById('res-name').value,
+        phone: document.getElementById('res-phone').value,
+        checkIn: document.getElementById('res-checkin').value,
+        checkOut: document.getElementById('res-checkout').value,
+        roomType: document.getElementById('res-room-type').value,
+        guests: parseInt(document.getElementById('res-guests').value, 10),
+        specialRequest: document.getElementById('res-special').value,
+      };
+
+      var errors = validateForm(data);
+      if (errors.length > 0) {
+        errors.forEach(function (err) {
+          showFieldError(document.getElementById(err.field), err.msg);
+        });
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = '처리 중...';
+
+      try {
+        var response = await fetch('/api/book', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        var result = await response.json();
+
+        if (result.success) {
+          form.classList.add('hidden');
+          successId.textContent = result.reservationId;
+          successPanel.classList.remove('hidden');
+          successPanel.classList.add('flex');
+        } else {
+          formError.textContent = result.error || '예약 처리 중 오류가 발생했습니다.';
+          formError.classList.remove('hidden');
+        }
+      } catch (err) {
+        formError.textContent = '네트워크 오류가 발생했습니다. 다시 시도해 주세요.';
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '예약 신청';
+      }
+    });
+  })();
+</script>
+</body></html>
 
 </html>
