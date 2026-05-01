@@ -1,0 +1,19 @@
+{
+  "name": "heritage-reserve",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "googleapis": "^140.0.0",
+    "solapi": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
