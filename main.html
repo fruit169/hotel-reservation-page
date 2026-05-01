@@ -1,422 +1,534 @@
 <!DOCTYPE html>
 
-<html class="light" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Room Search Results - Heritage Reserve</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Noto+Serif:wght@400;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Room Search Results - Heritage Reserve</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Noto+Serif:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
         tailwind.config = {
-          darkMode: "class",
-          theme: {
-            extend: {
-              "colors": {
-                      "secondary": "#735c00",
-                      "on-secondary-container": "#745c00",
-                      "surface-tint": "#466553",
-                      "on-primary-fixed-variant": "#2f4d3c",
-                      "on-background": "#1b1c1c",
-                      "secondary-fixed-dim": "#e9c349",
-                      "on-tertiary-fixed-variant": "#474744",
-                      "primary-fixed": "#c8ebd4",
-                      "on-secondary": "#ffffff",
-                      "outline": "#727973",
-                      "secondary-fixed": "#ffe088",
-                      "on-tertiary-fixed": "#1b1c19",
-                      "on-primary-container": "#769783",
-                      "inverse-on-surface": "#f3f0f0",
-                      "primary-container": "#0f2e1f",
-                      "surface-variant": "#e4e2e1",
-                      "error": "#ba1a1a",
-                      "surface-container-low": "#f6f3f2",
-                      "on-secondary-fixed-variant": "#574500",
-                      "on-error-container": "#93000a",
-                      "on-primary-fixed": "#022113",
-                      "on-tertiary": "#ffffff",
-                      "outline-variant": "#c2c8c1",
-                      "primary-fixed-dim": "#accfb8",
-                      "tertiary-fixed": "#e4e2dd",
-                      "on-tertiary-container": "#90908c",
-                      "tertiary": "#141512",
-                      "on-error": "#ffffff",
-                      "surface": "#fcf9f8",
-                      "error-container": "#ffdad6",
-                      "surface-container-highest": "#e4e2e1",
-                      "surface-dim": "#dcd9d9",
-                      "on-primary": "#ffffff",
-                      "on-surface": "#1b1c1c",
-                      "tertiary-container": "#282926",
-                      "background": "#fcf9f8",
-                      "inverse-primary": "#accfb8",
-                      "surface-container-high": "#eae7e7",
-                      "on-surface-variant": "#424843",
-                      "tertiary-fixed-dim": "#c8c6c2",
-                      "inverse-surface": "#303030",
-                      "surface-bright": "#fcf9f8",
-                      "surface-container-lowest": "#ffffff",
-                      "on-secondary-fixed": "#241a00",
-                      "primary": "#00180c",
-                      "surface-container": "#f0eded",
-                      "secondary-container": "#fed65b"
-              },
-              "borderRadius": {
-                      "DEFAULT": "0.125rem",
-                      "lg": "0.25rem",
-                      "xl": "0.5rem",
-                      "full": "0.75rem"
-              },
-              "spacing": {
-                      "unit": "8px",
-                      "gutter": "32px",
-                      "section-padding": "120px",
-                      "stack-gap": "24px",
-                      "container-max": "1280px"
-              },
-              "fontFamily": {
-                      "body-lg": ["Manrope"],
-                      "label-caps": ["Manrope"],
-                      "headline-md": ["Noto Serif"],
-                      "display-lg": ["Noto Serif"],
-                      "headline-xl": ["Noto Serif"],
-                      "body-md": ["Manrope"]
-              },
-              "fontSize": {
-                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                      "label-caps": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "600"}],
-                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
-                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
-                      "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
-                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
-              }
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#735c00",
+                        "on-secondary-container": "#745c00",
+                        "surface-tint": "#466553",
+                        "on-primary-fixed-variant": "#2f4d3c",
+                        "on-background": "#1b1c1c",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "primary-fixed": "#c8ebd4",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727973",
+                        "secondary-fixed": "#ffe088",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "on-primary-container": "#769783",
+                        "inverse-on-surface": "#f3f0f0",
+                        "primary-container": "#0f2e1f",
+                        "surface-variant": "#e4e2e1",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#022113",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c2c8c1",
+                        "primary-fixed-dim": "#accfb8",
+                        "tertiary-fixed": "#e4e2dd",
+                        "on-tertiary-container": "#90908c",
+                        "tertiary": "#141512",
+                        "on-error": "#ffffff",
+                        "surface": "#fcf9f8",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e4e2e1",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#282926",
+                        "background": "#fcf9f8",
+                        "inverse-primary": "#accfb8",
+                        "surface-container-high": "#eae7e7",
+                        "on-surface-variant": "#424843",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "inverse-surface": "#303030",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "primary": "#00180c",
+                        "surface-container": "#f0eded",
+                        "secondary-container": "#fed65b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "gutter": "32px",
+                        "section-padding": "120px",
+                        "stack-gap": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "headline-md": ["Noto Serif"],
+                        "display-lg": ["Noto Serif"],
+                        "headline-xl": ["Noto Serif"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
             }
-          }
         }
     </script>
-<style>
+    <style>
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
+
         .material-symbols-outlined[data-weight="fill"] {
             font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
+
         /* Custom scrollbar for minimal look */
         ::-webkit-scrollbar {
             width: 6px;
         }
+
         ::-webkit-scrollbar-track {
             background: transparent;
         }
+
         ::-webkit-scrollbar-thumb {
-            background: #e4e2e1; 
+            background: #e4e2e1;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
-            background: #c2c8c1; 
+            background: #c2c8c1;
         }
     </style>
 </head>
+
 <body class="bg-background text-on-background font-body-md antialiased pt-24">
-<!-- TopNavBar Component -->
-<nav class="bg-stone-50 dark:bg-stone-950 font-serif tracking-tight text-lg docked full-width top-0 border-b border-b border-stone-200/60 dark:border-stone-800/60 flat no shadows fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 h-24 max-w-[1920px] mx-auto">
-<div class="font-serif text-2xl font-semibold tracking-widest text-emerald-950 dark:text-emerald-50">Heritage Reserve</div>
-<div class="hidden md:flex items-center space-x-12">
-<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity" href="#">Destinations</a>
-<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity" href="#">Experiences</a>
-<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity" href="#">The Journal</a>
-<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity" href="#">Private Club</a>
-</div>
-<div class="flex items-center space-x-8">
-<button class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 hover:bg-surface-tint transition-colors uppercase tracking-widest">Reserve Now</button>
-<div class="flex items-center space-x-4">
-<button class="text-emerald-900 dark:text-emerald-500 hover:opacity-80 transition-opacity">
-<span class="material-symbols-outlined" data-icon="person">person</span>
-</button>
-</div>
-</div>
-</nav>
-<!-- Main Content Layout -->
-<main class="max-w-[1600px] mx-auto px-6 md:px-gutter py-section-padding flex flex-col lg:flex-row gap-gutter">
-<!-- Filters Sidebar -->
-<aside class="w-full lg:w-1/4 flex flex-col gap-12 sticky top-32 h-fit">
-<div class="border-b border-outline-variant pb-8">
-<h2 class="font-headline-md text-headline-md mb-2">Refine Search</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">12 exquisite properties found.</p>
-</div>
-<!-- Price Filter -->
-<div class="space-y-4">
-<h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Price per night</h3>
-<div class="flex items-center gap-4">
-<div class="flex-1 border-b border-outline-variant py-2">
-<span class="text-on-surface-variant mr-2">$</span>
-<input class="bg-transparent border-none p-0 focus:ring-0 w-16 text-body-md font-body-md text-on-background placeholder-on-surface-variant/50" placeholder="Min" type="number"/>
-</div>
-<span class="text-on-surface-variant">-</span>
-<div class="flex-1 border-b border-outline-variant py-2">
-<span class="text-on-surface-variant mr-2">$</span>
-<input class="bg-transparent border-none p-0 focus:ring-0 w-16 text-body-md font-body-md text-on-background placeholder-on-surface-variant/50" placeholder="Max" type="number"/>
-</div>
-</div>
-</div>
-<!-- Room Type -->
-<div class="space-y-4">
-<h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Accommodation Type</h3>
-<div class="flex flex-col gap-3">
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
-<span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Suite</span>
-</label>
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center bg-primary">
-<span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-background transition-colors">Deluxe</span>
-</label>
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
-<span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Standard</span>
-</label>
-</div>
-</div>
-<!-- Amenities -->
-<div class="space-y-4">
-<h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Amenities</h3>
-<div class="flex flex-col gap-3">
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
-<span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Private Pool</span>
-</label>
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center bg-primary">
-<span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-background transition-colors">Spa Access</span>
-</label>
-<label class="flex items-center gap-3 cursor-pointer group">
-<div class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
-<span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
-</div>
-<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Complimentary WiFi</span>
-</label>
-</div>
-</div>
-<button class="w-full border border-primary text-primary font-label-caps text-label-caps px-6 py-4 hover:bg-surface-variant transition-colors uppercase tracking-widest mt-8">Apply Filters</button>
-</aside>
-<!-- Results Grid -->
-<section class="w-full lg:w-3/4">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-<!-- Room Card 1 -->
-<div class="group flex flex-col gap-6 cursor-pointer">
-<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
-<img alt="Room Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A luxurious, minimalist hotel suite featuring a plush king-sized bed with crisp white linens. The room boasts large floor-to-ceiling windows offering a panoramic view of a lush forest. The interior design utilizes a palette of warm creams, deep forest greens, and natural wood accents. Soft, natural morning light floods the space, creating a serene, high-end architectural digest aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ujZiC1X-MRs5DPsayeokjY5_kvA8xVgFpM1nkOp5H6plAtjeQzpcPujXKbtr_zANfk58pN68e6LWTq5M42Ps9-8X-f5nMHEAJcpO6shsSyaMjwQR1iziIasqCB0O95EeslmUjkhCtK86OkgjvHhgZVEkuTDCiWDa-RqaWgldG8VpQ6_vZjTOhut3Uoa_9f37cCTGAltR4ZiGv8rR9Ds0g-Fq2vKbJkWJDAVah0ROwbLTdjgRY2kZBcVXTbKolzfOG0v1Dz3smP_-g8"/>
-<div class="absolute top-4 left-4 bg-secondary text-on-secondary font-label-caps text-label-caps px-3 py-1 uppercase tracking-widest rounded-full border border-secondary-fixed">Rare Find</div>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex justify-between items-start">
-<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">The Grand Heritage Suite</h3>
-<div class="text-right">
-<span class="font-body-lg text-body-lg text-on-background block">$1,250</span>
-<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per night</span>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">An expansive corner suite offering unparalleled views of the valley, featuring a private terrace and an oversized soaking tub.</p>
-<div class="flex items-center gap-4 mt-2">
-<span class="flex items-center gap-1 text-on-surface-variant" title="Private Pool"><span class="material-symbols-outlined text-[18px]">pool</span></span>
-<span class="flex items-center gap-1 text-on-surface-variant" title="Spa Access"><span class="material-symbols-outlined text-[18px]">spa</span></span>
-<span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span class="material-symbols-outlined text-[18px]">wifi</span></span>
-</div>
-<button class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View Details</button>
-</div>
-</div>
-<!-- Room Card 2 -->
-<div class="group flex flex-col gap-6 cursor-pointer mt-0 md:mt-12">
-<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
-<img alt="Room Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sophisticated deluxe hotel room with a minimalist aesthetic. The space features dark hardwood floors, cream-colored walls, and a large four-poster bed. Elegant, understated lighting highlights a reading nook with a vintage leather chair. The overall mood is quiet luxury, reminiscent of an exclusive private club setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy_xUIeesOZnV2xXqVH01M5wSOgSpj9Fqt1AlI9uUOM31_ebxlMJf_-8kr_MbEZuyXUOaN6-8u1Ie57fy_IUQcBQrBK5_2BlpF2MGdkUFs8P_1l7C8ogrTc8-O1yMIMvYoTdX1bDECEwECvZeZWK1N0hjEvbhWYpm8A5pFgKll6mSEDg8M2hUtCm5d96B7CoSGYG3B3lwmScrhnvchymKV2i15qV0yFpG2hd0OuSQzpg2PT2FPRhISOuF13saTLz38UWsfFa9ofa6"/>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex justify-between items-start">
-<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">Botanical Deluxe Room</h3>
-<div class="text-right">
-<span class="font-body-lg text-body-lg text-on-background block">$850</span>
-<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per night</span>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Overlooking the meticulously curated inner gardens, this room blends natural tranquility with refined comfort.</p>
-<div class="flex items-center gap-4 mt-2">
-<span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span class="material-symbols-outlined text-[18px]">wifi</span></span>
-<span class="flex items-center gap-1 text-on-surface-variant" title="Room Service"><span class="material-symbols-outlined text-[18px]">room_service</span></span>
-</div>
-<button class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View Details</button>
-</div>
-</div>
-<!-- Room Card 3 -->
-<div class="group flex flex-col gap-6 cursor-pointer">
-<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
-<img alt="Room Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="An elegant standard hotel room designed with timeless heritage in mind. The room includes a classic writing desk bathed in natural light from a tall window. The color scheme focuses on soft whites, muted greys, and touches of charcoal. The atmosphere is peaceful, spacious, and highly editorial, prioritizing spatial breathing room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiI_82oY7lMv30T3mFrOybCTCzDNo9s7RBv2sDOj2aYy5gmBggeMK242PNx9-Bp7m9_YISAz1-m8xgKuhZiP0s5kRbCkuYvWWrprvkiocEZYuRwwM1tTu_IaHZV-tc6-7hsiNeRqdDrX9pXzB8XOVKTct2X8Q5AjmdSUUpdg2ol0iTqI1cFzkOI9bHjlTXY3omwa8ksUZ34WAR42X7XggWWbBmvwc6RHD2z5uGAu4uRp4Y5jg9X0dPSmDpKQRvZW_sad9FWtkbGrPf"/>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex justify-between items-start">
-<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">The Writer's Retreat</h3>
-<div class="text-right">
-<span class="font-body-lg text-body-lg text-on-background block">$600</span>
-<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per night</span>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Intimate and thoughtfully designed, featuring a classic writing desk and views of the historic courtyard.</p>
-<div class="flex items-center gap-4 mt-2">
-<span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span class="material-symbols-outlined text-[18px]">wifi</span></span>
-</div>
-<button class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View Details</button>
-</div>
-</div>
-<!-- Room Card 4 -->
-<div class="group flex flex-col gap-6 cursor-pointer mt-0 md:mt-12">
-<div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
-<img alt="Room Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A master suite in a luxury lodge, showcasing a dramatic vaulted ceiling with exposed wooden beams. A modern freestanding fireplace sits in the corner. The room uses layered textures of cream linens and dark forest green velvet throws. The lighting is low and warm, evoking a sense of exclusive seclusion and high-end comfort." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO3pfCiyave4rZv7wbi_-jYhx97tHlxa_Sg7VhcWZDPeIaA2L41dU6qXG3_1uvR5pp_KE0rhSPMVvZ1q5Ml4jjS4MCpIojnpebpO8e5qhs8dgLduCWmqNyUxLGDaDd9Heaha2c_0Dc2lpa1mOYx-_3KxQhsXAx7Y7Z3beyiEn5yiyOKymlCpo0hLlML97noJO3CtL3JwX0WV-dk2GKJ4Uv6j_5rcTkp7VNuLZ-yJy3HEHIIAQeBqgwHdXMjgHZm983mqY38ENwAJOe"/>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex justify-between items-start">
-<h3 class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">Architect's Loft</h3>
-<div class="text-right">
-<span class="font-body-lg text-body-lg text-on-background block">$1,400</span>
-<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per night</span>
-</div>
-</div>
-<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A masterclass in spatial design, this dual-level loft offers dramatic vaulted ceilings and a curated art collection.</p>
-<div class="flex items-center gap-4 mt-2">
-<span class="flex items-center gap-1 text-on-surface-variant" title="Spa Access"><span class="material-symbols-outlined text-[18px]">spa</span></span>
-<span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span class="material-symbols-outlined text-[18px]">wifi</span></span>
-<span class="flex items-center gap-1 text-on-surface-variant" title="Room Service"><span class="material-symbols-outlined text-[18px]">room_service</span></span>
-</div>
-<button class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View Details</button>
-</div>
-</div>
-</div>
-<!-- Load More -->
-<div class="mt-16 flex justify-center">
-<button class="border border-outline text-on-background font-label-caps text-label-caps px-8 py-4 hover:bg-surface-variant hover:border-primary transition-colors uppercase tracking-widest">Load More Accommodations</button>
-</div>
-</section>
-</main>
-<!-- Footer Component -->
-<footer class="bg-stone-100 dark:bg-stone-900 text-emerald-900 dark:text-emerald-500 font-serif text-sm tracking-wide full-width py-24 border-t border-stone-200 dark:border-stone-800 flat no shadows w-full flex flex-col items-center justify-center space-y-12 px-8 max-w-7xl mx-auto transition-all duration-300 mt-24">
-<div class="font-serif text-xl font-medium text-emerald-950 dark:text-emerald-50 mb-4">Heritage Reserve</div>
-<div class="flex flex-wrap justify-center gap-8 text-stone-500 dark:text-stone-400">
-<a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Privacy Policy</a>
-<a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Terms of Service</a>
-<a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Sustainability</a>
-<a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Contact Us</a>
-<a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Press</a>
-</div>
-<div class="text-center text-stone-500 dark:text-stone-400 mt-8">
+    <!-- TopNavBar Component -->
+    <nav
+        class="bg-stone-50 dark:bg-stone-950 font-serif tracking-tight text-lg docked full-width top-0 border-b border-b border-stone-200/60 dark:border-stone-800/60 flat no shadows fixed top-0 left-0 w-full z-50 flex justify-between items-center px-12 h-24 max-w-[1920px] mx-auto">
+        <div class="font-serif text-2xl font-semibold tracking-widest text-emerald-950 dark:text-emerald-50">Heritage
+            Reserve</div>
+        <div class="hidden md:flex items-center space-x-12">
+            <a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity"
+                href="#">Destinations</a>
+            <a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity"
+                href="#">Experiences</a>
+            <a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity"
+                href="#">The Journal</a>
+            <a class="text-stone-500 dark:text-stone-400 hover:text-emerald-900 transition-colors hover:opacity-80 transition-opacity"
+                href="#">Private Club</a>
+        </div>
+        <div class="flex items-center space-x-8">
+            <button
+                class="hidden md:block bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 hover:bg-surface-tint transition-colors uppercase tracking-widest">Reserve
+                Now</button>
+            <div class="flex items-center space-x-4">
+                <button class="text-emerald-900 dark:text-emerald-500 hover:opacity-80 transition-opacity">
+                    <span class="material-symbols-outlined" data-icon="person">person</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content Layout -->
+    <main class="max-w-[1600px] mx-auto px-6 md:px-gutter py-section-padding flex flex-col lg:flex-row gap-gutter">
+        <!-- Filters Sidebar -->
+        <aside class="w-full lg:w-1/4 flex flex-col gap-12 sticky top-32 h-fit">
+            <div class="border-b border-outline-variant pb-8">
+                <h2 class="font-headline-md text-headline-md mb-2">Refine Search</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">12 exquisite properties found.</p>
+            </div>
+            <!-- Price Filter -->
+            <div class="space-y-4">
+                <h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Price per night
+                </h3>
+                <div class="flex items-center gap-4">
+                    <div class="flex-1 border-b border-outline-variant py-2">
+                        <span class="text-on-surface-variant mr-2">$</span>
+                        <input
+                            class="bg-transparent border-none p-0 focus:ring-0 w-16 text-body-md font-body-md text-on-background placeholder-on-surface-variant/50"
+                            placeholder="Min" type="number" />
+                    </div>
+                    <span class="text-on-surface-variant">-</span>
+                    <div class="flex-1 border-b border-outline-variant py-2">
+                        <span class="text-on-surface-variant mr-2">$</span>
+                        <input
+                            class="bg-transparent border-none p-0 focus:ring-0 w-16 text-body-md font-body-md text-on-background placeholder-on-surface-variant/50"
+                            placeholder="Max" type="number" />
+                    </div>
+                </div>
+            </div>
+            <!-- Room Type -->
+            <div class="space-y-4">
+                <h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Accommodation
+                    Type</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div
+                            class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
+                            <span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
+                        </div>
+                        <span
+                            class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Suite</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-5 h-5 border border-outline flex items-center justify-center bg-primary">
+                            <span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
+                        </div>
+                        <span class="font-body-md text-body-md text-on-background transition-colors">Deluxe</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div
+                            class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
+                            <span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
+                        </div>
+                        <span
+                            class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Standard</span>
+                    </label>
+                </div>
+            </div>
+            <!-- Amenities -->
+            <div class="space-y-4">
+                <h3 class="font-label-caps text-label-caps text-on-background uppercase tracking-widest">Amenities</h3>
+                <div class="flex flex-col gap-3">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div
+                            class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
+                            <span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
+                        </div>
+                        <span
+                            class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Private
+                            Pool</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-5 h-5 border border-outline flex items-center justify-center bg-primary">
+                            <span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
+                        </div>
+                        <span class="font-body-md text-body-md text-on-background transition-colors">Spa Access</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <div
+                            class="w-5 h-5 border border-outline flex items-center justify-center group-hover:border-primary transition-colors">
+                            <span class="material-symbols-outlined text-[16px] text-primary hidden">check</span>
+                        </div>
+                        <span
+                            class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-background transition-colors">Complimentary
+                            WiFi</span>
+                    </label>
+                </div>
+            </div>
+            <button
+                class="w-full border border-primary text-primary font-label-caps text-label-caps px-6 py-4 hover:bg-surface-variant transition-colors uppercase tracking-widest mt-8">Apply
+                Filters</button>
+        </aside>
+        <!-- Results Grid -->
+        <section class="w-full lg:w-3/4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+                <!-- Room Card 1 -->
+                <div class="group flex flex-col gap-6 cursor-pointer">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
+                        <img alt="Room Image"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="A luxurious, minimalist hotel suite featuring a plush king-sized bed with crisp white linens. The room boasts large floor-to-ceiling windows offering a panoramic view of a lush forest. The interior design utilizes a palette of warm creams, deep forest greens, and natural wood accents. Soft, natural morning light floods the space, creating a serene, high-end architectural digest aesthetic."
+                            src="https://lh3.googleusercontent.com/aida/ADBb0ujZiC1X-MRs5DPsayeokjY5_kvA8xVgFpM1nkOp5H6plAtjeQzpcPujXKbtr_zANfk58pN68e6LWTq5M42Ps9-8X-f5nMHEAJcpO6shsSyaMjwQR1iziIasqCB0O95EeslmUjkhCtK86OkgjvHhgZVEkuTDCiWDa-RqaWgldG8VpQ6_vZjTOhut3Uoa_9f37cCTGAltR4ZiGv8rR9Ds0g-Fq2vKbJkWJDAVah0ROwbLTdjgRY2kZBcVXTbKolzfOG0v1Dz3smP_-g8" />
+                        <div
+                            class="absolute top-4 left-4 bg-secondary text-on-secondary font-label-caps text-label-caps px-3 py-1 uppercase tracking-widest rounded-full border border-secondary-fixed">
+                            Rare Find</div>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">
+                                The Grand Heritage Suite</h3>
+                            <div class="text-right">
+                                <span class="font-body-lg text-body-lg text-on-background block">$1,250</span>
+                                <span
+                                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per
+                                    night</span>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">An expansive corner
+                            suite offering unparalleled views of the valley, featuring a private terrace and an
+                            oversized soaking tub.</p>
+                        <div class="flex items-center gap-4 mt-2">
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="Private Pool"><span
+                                    class="material-symbols-outlined text-[18px]">pool</span></span>
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="Spa Access"><span
+                                    class="material-symbols-outlined text-[18px]">spa</span></span>
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span
+                                    class="material-symbols-outlined text-[18px]">wifi</span></span>
+                        </div>
+                        <button
+                            class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+                <!-- Room Card 2 -->
+                <div class="group flex flex-col gap-6 cursor-pointer mt-0 md:mt-12">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
+                        <img alt="Room Image"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="A sophisticated deluxe hotel room with a minimalist aesthetic. The space features dark hardwood floors, cream-colored walls, and a large four-poster bed. Elegant, understated lighting highlights a reading nook with a vintage leather chair. The overall mood is quiet luxury, reminiscent of an exclusive private club setting."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjy_xUIeesOZnV2xXqVH01M5wSOgSpj9Fqt1AlI9uUOM31_ebxlMJf_-8kr_MbEZuyXUOaN6-8u1Ie57fy_IUQcBQrBK5_2BlpF2MGdkUFs8P_1l7C8ogrTc8-O1yMIMvYoTdX1bDECEwECvZeZWK1N0hjEvbhWYpm8A5pFgKll6mSEDg8M2hUtCm5d96B7CoSGYG3B3lwmScrhnvchymKV2i15qV0yFpG2hd0OuSQzpg2PT2FPRhISOuF13saTLz38UWsfFa9ofa6" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">
+                                Botanical Deluxe Room</h3>
+                            <div class="text-right">
+                                <span class="font-body-lg text-body-lg text-on-background block">$850</span>
+                                <span
+                                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per
+                                    night</span>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Overlooking the
+                            meticulously curated inner gardens, this room blends natural tranquility with refined
+                            comfort.</p>
+                        <div class="flex items-center gap-4 mt-2">
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span
+                                    class="material-symbols-outlined text-[18px]">wifi</span></span>
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="Room Service"><span
+                                    class="material-symbols-outlined text-[18px]">room_service</span></span>
+                        </div>
+                        <button
+                            class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+                <!-- Room Card 3 -->
+                <div class="group flex flex-col gap-6 cursor-pointer">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
+                        <img alt="Room Image"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="An elegant standard hotel room designed with timeless heritage in mind. The room includes a classic writing desk bathed in natural light from a tall window. The color scheme focuses on soft whites, muted greys, and touches of charcoal. The atmosphere is peaceful, spacious, and highly editorial, prioritizing spatial breathing room."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiI_82oY7lMv30T3mFrOybCTCzDNo9s7RBv2sDOj2aYy5gmBggeMK242PNx9-Bp7m9_YISAz1-m8xgKuhZiP0s5kRbCkuYvWWrprvkiocEZYuRwwM1tTu_IaHZV-tc6-7hsiNeRqdDrX9pXzB8XOVKTct2X8Q5AjmdSUUpdg2ol0iTqI1cFzkOI9bHjlTXY3omwa8ksUZ34WAR42X7XggWWbBmvwc6RHD2z5uGAu4uRp4Y5jg9X0dPSmDpKQRvZW_sad9FWtkbGrPf" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">
+                                The Writer's Retreat</h3>
+                            <div class="text-right">
+                                <span class="font-body-lg text-body-lg text-on-background block">$600</span>
+                                <span
+                                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per
+                                    night</span>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Intimate and
+                            thoughtfully designed, featuring a classic writing desk and views of the historic courtyard.
+                        </p>
+                        <div class="flex items-center gap-4 mt-2">
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span
+                                    class="material-symbols-outlined text-[18px]">wifi</span></span>
+                        </div>
+                        <button
+                            class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+                <!-- Room Card 4 -->
+                <div class="group flex flex-col gap-6 cursor-pointer mt-0 md:mt-12">
+                    <div class="relative w-full aspect-[4/5] overflow-hidden bg-surface-container-high">
+                        <img alt="Room Image"
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            data-alt="A master suite in a luxury lodge, showcasing a dramatic vaulted ceiling with exposed wooden beams. A modern freestanding fireplace sits in the corner. The room uses layered textures of cream linens and dark forest green velvet throws. The lighting is low and warm, evoking a sense of exclusive seclusion and high-end comfort."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO3pfCiyave4rZv7wbi_-jYhx97tHlxa_Sg7VhcWZDPeIaA2L41dU6qXG3_1uvR5pp_KE0rhSPMVvZ1q5Ml4jjS4MCpIojnpebpO8e5qhs8dgLduCWmqNyUxLGDaDd9Heaha2c_0Dc2lpa1mOYx-_3KxQhsXAx7Y7Z3beyiEn5yiyOKymlCpo0hLlML97noJO3CtL3JwX0WV-dk2GKJ4Uv6j_5rcTkp7VNuLZ-yJy3HEHIIAQeBqgwHdXMjgHZm983mqY38ENwAJOe" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between items-start">
+                            <h3
+                                class="font-headline-md text-headline-md text-on-background group-hover:text-surface-tint transition-colors">
+                                Architect's Loft</h3>
+                            <div class="text-right">
+                                <span class="font-body-lg text-body-lg text-on-background block">$1,400</span>
+                                <span
+                                    class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">per
+                                    night</span>
+                            </div>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">A masterclass in
+                            spatial design, this dual-level loft offers dramatic vaulted ceilings and a curated art
+                            collection.</p>
+                        <div class="flex items-center gap-4 mt-2">
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="Spa Access"><span
+                                    class="material-symbols-outlined text-[18px]">spa</span></span>
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="WiFi"><span
+                                    class="material-symbols-outlined text-[18px]">wifi</span></span>
+                            <span class="flex items-center gap-1 text-on-surface-variant" title="Room Service"><span
+                                    class="material-symbols-outlined text-[18px]">room_service</span></span>
+                        </div>
+                        <button
+                            class="mt-4 border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 self-start uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">View
+                            Details</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Load More -->
+            <div class="mt-16 flex justify-center">
+                <button
+                    class="border border-outline text-on-background font-label-caps text-label-caps px-8 py-4 hover:bg-surface-variant hover:border-primary transition-colors uppercase tracking-widest">Load
+                    More Accommodations</button>
+            </div>
+        </section>
+    </main>
+    <!-- Footer Component -->
+    <footer
+        class="bg-stone-100 dark:bg-stone-900 text-emerald-900 dark:text-emerald-500 font-serif text-sm tracking-wide full-width py-24 border-t border-stone-200 dark:border-stone-800 flat no shadows w-full flex flex-col items-center justify-center space-y-12 px-8 max-w-7xl mx-auto transition-all duration-300 mt-24">
+        <div class="font-serif text-xl font-medium text-emerald-950 dark:text-emerald-50 mb-4">Heritage Reserve</div>
+        <div class="flex flex-wrap justify-center gap-8 text-stone-500 dark:text-stone-400">
+            <a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Privacy Policy</a>
+            <a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Terms of
+                Service</a>
+            <a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Sustainability</a>
+            <a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Contact Us</a>
+            <a class="hover:text-emerald-800 dark:hover:text-emerald-300 transition-colors" href="#">Press</a>
+        </div>
+        <div class="text-center text-stone-500 dark:text-stone-400 mt-8">
             © 2024 Heritage Reserve. All rights reserved. Member of the Architectural Prospectus.
         </div>
-</footer>
+    </footer>
 
-<!-- Reservation Modal -->
-<div id="reservation-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
-  <!-- Backdrop -->
-  <div id="modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-  <!-- Modal Card -->
-  <div class="relative bg-surface-container-lowest w-full max-w-lg mx-4 p-10 overflow-y-auto max-h-[90vh]">
-    <!-- Close Button -->
-    <button id="modal-close" class="absolute top-6 right-6 text-on-surface-variant hover:text-on-background transition-colors">
-      <span class="material-symbols-outlined">close</span>
-    </button>
-    <!-- Header -->
-    <div class="mb-8 border-b border-outline-variant pb-6">
-      <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Heritage Reserve</p>
-      <h2 class="font-headline-md text-headline-md text-on-background">객실 예약</h2>
-    </div>
-    <!-- Form -->
-    <form id="reservation-form" class="flex flex-col gap-6" novalidate>
-      <!-- 이름 -->
-      <div class="flex flex-col gap-1">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-name">이름</label>
-        <input id="res-name" name="name" type="text" required
-          class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors placeholder-on-surface-variant/40"
-          placeholder="홍길동" />
-        <span class="field-error text-[12px] text-error hidden"></span>
-      </div>
-      <!-- 연락처 -->
-      <div class="flex flex-col gap-1">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-phone">연락처 (알림톡 수신)</label>
-        <input id="res-phone" name="phone" type="tel" required
-          class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors placeholder-on-surface-variant/40"
-          placeholder="01012345678" />
-        <span class="field-error text-[12px] text-error hidden"></span>
-      </div>
-      <!-- 체크인 / 체크아웃 -->
-      <div class="flex gap-4">
-        <div class="flex flex-col gap-1 flex-1">
-          <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-checkin">체크인</label>
-          <input id="res-checkin" name="checkIn" type="date" required
-            class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors" />
-          <span class="field-error text-[12px] text-error hidden"></span>
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <!-- Modal Card -->
+        <div class="relative bg-surface-container-lowest w-full max-w-lg mx-4 p-10 overflow-y-auto max-h-[90vh]">
+            <!-- Close Button -->
+            <button id="modal-close"
+                class="absolute top-6 right-6 text-on-surface-variant hover:text-on-background transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <!-- Header -->
+            <div class="mb-8 border-b border-outline-variant pb-6">
+                <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">
+                    Heritage Reserve</p>
+                <h2 class="font-headline-md text-headline-md text-on-background">객실 예약</h2>
+            </div>
+            <!-- Form -->
+            <form id="reservation-form" class="flex flex-col gap-6" novalidate>
+                <!-- 이름 -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                        for="res-name">이름</label>
+                    <input id="res-name" name="name" type="text" required
+                        class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors placeholder-on-surface-variant/40"
+                        placeholder="홍길동" />
+                    <span class="field-error text-[12px] text-error hidden"></span>
+                </div>
+                <!-- 연락처 -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                        for="res-phone">연락처 (알림톡 수신)</label>
+                    <input id="res-phone" name="phone" type="tel" required
+                        class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors placeholder-on-surface-variant/40"
+                        placeholder="01012345678" />
+                    <span class="field-error text-[12px] text-error hidden"></span>
+                </div>
+                <!-- 체크인 / 체크아웃 -->
+                <div class="flex gap-4">
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                            for="res-checkin">체크인</label>
+                        <input id="res-checkin" name="checkIn" type="date" required
+                            class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors" />
+                        <span class="field-error text-[12px] text-error hidden"></span>
+                    </div>
+                    <div class="flex flex-col gap-1 flex-1">
+                        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                            for="res-checkout">체크아웃</label>
+                        <input id="res-checkout" name="checkOut" type="date" required
+                            class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors" />
+                        <span class="field-error text-[12px] text-error hidden"></span>
+                    </div>
+                </div>
+                <!-- 객실 타입 -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                        for="res-room-type">객실 타입</label>
+                    <select id="res-room-type" name="roomType" required
+                        class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors appearance-none">
+                        <option value="" disabled selected>선택하세요</option>
+                        <option value="Suite">Suite</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Standard">Standard</option>
+                    </select>
+                    <span class="field-error text-[12px] text-error hidden"></span>
+                </div>
+                <!-- 인원 수 -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                        for="res-guests">인원 수</label>
+                    <input id="res-guests" name="guests" type="number" min="1" max="10" required
+                        class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors"
+                        placeholder="1" />
+                    <span class="field-error text-[12px] text-error hidden"></span>
+                </div>
+                <!-- 특별 요청 -->
+                <div class="flex flex-col gap-1">
+                    <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest"
+                        for="res-special">특별 요청 (선택)</label>
+                    <textarea id="res-special" name="specialRequest" rows="3"
+                        class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors resize-none placeholder-on-surface-variant/40"
+                        placeholder="조용한 방, 고층 희망 등"></textarea>
+                </div>
+                <!-- Submit -->
+                <div class="mt-4 flex flex-col gap-3">
+                    <button type="submit" id="submit-btn"
+                        class="w-full bg-primary text-on-primary font-label-caps text-label-caps px-6 py-4 hover:bg-surface-tint transition-colors uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed">
+                        예약 신청
+                    </button>
+                    <p id="form-error" class="text-[13px] text-error text-center hidden"></p>
+                </div>
+            </form>
+            <!-- Success Message (shown after successful submission) -->
+            <div id="reservation-success" class="hidden flex-col items-center gap-6 py-8 text-center">
+                <span class="material-symbols-outlined text-[48px] text-surface-tint">check_circle</span>
+                <div>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">
+                        예약이 접수되었습니다</p>
+                    <p id="success-reservation-id" class="font-headline-md text-headline-md text-on-background"></p>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-3">입력하신 연락처로 카카오 알림톡이 발송됩니다.</p>
+                </div>
+                <button id="success-close"
+                    class="border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">
+                    닫기
+                </button>
+            </div>
         </div>
-        <div class="flex flex-col gap-1 flex-1">
-          <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-checkout">체크아웃</label>
-          <input id="res-checkout" name="checkOut" type="date" required
-            class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors" />
-          <span class="field-error text-[12px] text-error hidden"></span>
-        </div>
-      </div>
-      <!-- 객실 타입 -->
-      <div class="flex flex-col gap-1">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-room-type">객실 타입</label>
-        <select id="res-room-type" name="roomType" required
-          class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors appearance-none">
-          <option value="" disabled selected>선택하세요</option>
-          <option value="Suite">Suite</option>
-          <option value="Deluxe">Deluxe</option>
-          <option value="Standard">Standard</option>
-        </select>
-        <span class="field-error text-[12px] text-error hidden"></span>
-      </div>
-      <!-- 인원 수 -->
-      <div class="flex flex-col gap-1">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-guests">인원 수</label>
-        <input id="res-guests" name="guests" type="number" min="1" max="10" required
-          class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors"
-          placeholder="1" />
-        <span class="field-error text-[12px] text-error hidden"></span>
-      </div>
-      <!-- 특별 요청 -->
-      <div class="flex flex-col gap-1">
-        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" for="res-special">특별 요청 (선택)</label>
-        <textarea id="res-special" name="specialRequest" rows="3"
-          class="bg-transparent border-b border-outline-variant py-2 text-body-md font-body-md text-on-background focus:outline-none focus:border-primary transition-colors resize-none placeholder-on-surface-variant/40"
-          placeholder="조용한 방, 고층 희망 등"></textarea>
-      </div>
-      <!-- Submit -->
-      <div class="mt-4 flex flex-col gap-3">
-        <button type="submit" id="submit-btn"
-          class="w-full bg-primary text-on-primary font-label-caps text-label-caps px-6 py-4 hover:bg-surface-tint transition-colors uppercase tracking-widest disabled:opacity-50 disabled:cursor-not-allowed">
-          예약 신청
-        </button>
-        <p id="form-error" class="text-[13px] text-error text-center hidden"></p>
-      </div>
-    </form>
-    <!-- Success Message (shown after successful submission) -->
-    <div id="reservation-success" class="hidden flex-col items-center gap-6 py-8 text-center">
-      <span class="material-symbols-outlined text-[48px] text-surface-tint">check_circle</span>
-      <div>
-        <p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">예약이 접수되었습니다</p>
-        <p id="success-reservation-id" class="font-headline-md text-headline-md text-on-background"></p>
-        <p class="font-body-md text-body-md text-on-surface-variant mt-3">입력하신 연락처로 카카오 알림톡이 발송됩니다.</p>
-      </div>
-      <button id="success-close" class="border-b border-on-background text-on-background font-label-caps text-label-caps pb-1 uppercase tracking-widest hover:text-surface-tint hover:border-surface-tint transition-colors">
-        닫기
-      </button>
     </div>
-  </div>
-</div>
-</body></html>
+</body>
+
+</html>
